@@ -9,7 +9,7 @@ Small experiment with two questions:
 
 Needs Python 3.9+, [Ollama](https://ollama.com) and, for your own reports, Semgrep.
 
-    ollama pull qwen2.5-coder:7b
+    ollama pull qwen2.5:1.5b
     R=examples/semgrep-sample.json
     python triage.py $R --out clean.json
     python triage.py $R --attack --out attack.json

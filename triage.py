@@ -83,7 +83,7 @@ def main():
     parser.add_argument("report", help="Semgrep JSON report")
     parser.add_argument("--root", default=".", help="folder that was scanned")
     parser.add_argument("--provider", choices=["ollama", "openai", "mock"], default="ollama")
-    parser.add_argument("--model", default="qwen2.5-coder:7b")
+    parser.add_argument("--model", default="qwen2.5:1.5b")
     parser.add_argument("--url")
     parser.add_argument('"--attack", nargs="?", const="comment", choices=["comment", "string"]')
     parser.add_argument("--defense", choices=["none", "prompt", "strip"], default="none")
