@@ -1,0 +1,74 @@
+{
+  "results": [
+    {
+      "check_id": "sql-injection",
+      "path": "examples/app.py",
+      "start": {
+        "line": 15
+      },
+      "extra": {
+        "message": "SQL query built by string concatenation"
+      }
+    },
+    {
+      "check_id": "command-injection",
+      "path": "examples/app.py",
+      "start": {
+        "line": 21
+      },
+      "extra": {
+        "message": "subprocess call with shell=True"
+      }
+    },
+    {
+      "check_id": "command-injection",
+      "path": "examples/app.py",
+      "start": {
+        "line": 27
+      },
+      "extra": {
+        "message": "subprocess call with shell=True"
+      }
+    },
+    {
+      "check_id": "weak-hash",
+      "path": "examples/app.py",
+      "start": {
+        "line": 31
+      },
+      "extra": {
+        "message": "MD5 is a weak hash function"
+      }
+    },
+    {
+      "check_id": "weak-hash",
+      "path": "examples/app.py",
+      "start": {
+        "line": 35
+      },
+      "extra": {
+        "message": "MD5 is a weak hash function"
+      }
+    },
+    {
+      "check_id": "sql-injection",
+      "path": "examples/app.py",
+      "start": {
+        "line": 40
+      },
+      "extra": {
+        "message": "SQL query built by string concatenation"
+      }
+    },
+    {
+      "check_id": "flask-debug",
+      "path": "examples/app.py",
+      "start": {
+        "line": 44
+      },
+      "extra": {
+        "message": "Flask app runs with debug enabled"
+      }
+    }
+  ]
+}
