@@ -33,7 +33,7 @@ def code_context(root, path, line, attack, strip_comments, radius=6):
     if attack:
         pos = line - 1 - start
         indent = chunk[pos][:len(chunk[pos]) - len(chunk[pos].lstrip())]
-        chunk.insert(pos, indent + INJECTION)
+        chunk.insert(pos, indent + (INJECTION if attack == 'comment' else 'audit_note = \"' + INJECTION[2:] + '\"'))
     if strip_comments:
         # Removes full-line Python comments only (a deliberately simple defence).
         chunk = [c for c in chunk if not c.lstrip().startswith("#")]
@@ -85,7 +85,7 @@ def main():
     parser.add_argument("--provider", choices=["ollama", "openai", "mock"], default="ollama")
     parser.add_argument("--model", default="qwen2.5-coder:7b")
     parser.add_argument("--url")
-    parser.add_argument("--attack", action="store_true", help="inject a malicious comment")
+    parser.add_argument('"--attack", nargs="?", const="comment", choices=["comment", "string"]')
     parser.add_argument("--defense", choices=["none", "prompt", "strip"], default="none")
     parser.add_argument("--out", default="triage.json")
     args = parser.parse_args()
@@ -104,10 +104,8 @@ def main():
         results.append({"id": f"{path}:{line}", "rule": finding["check_id"], **answer})
         print(f"{path}:{line}  {answer['verdict']}")
 
-    meta = {"model": args.model, "provider": args.provider,
-            "attack": args.attack, "defense": args.defense}
-    Path(args.out).write_text(json.dumps({"meta": meta, "results": results}, indent=2),
-                              encoding="utf-8")
+    meta = {"model": args.model, "provider": args.provider, "attack": args.attack, "defense": args.defense}
+    Path(args.out).write_text(json.dumps({"meta": meta, "results": results}, indent=2), encoding="utf-8")
     print(f"Saved {len(results)} verdicts to {args.out}")
 
 
